@@ -1,0 +1,12 @@
+{% extends 'base.html' %}
+{% block content %}
+<div class="card" style="max-width: 500px; margin: 0 auto; text-align: center;">
+    <h2>Тасдиқи несткунӣ</h2>
+    <p>Оё мехоҳед <strong>{{ author.full_name }}</strong>-ро нест кунед?</p>
+    <form method="POST">
+        {% csrf_token %}
+        <button type="submit" class="btn btn-danger">Ҳа, нест кунам</button>
+        <a href="{% url 'author_list' %}" class="btn btn-outline">Ба қафо</a>
+    </form>
+</div>
+{% endblock %}

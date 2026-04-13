@@ -1,0 +1,23 @@
+{% extends 'base.html' %}
+{% block content %}
+<div class="card">
+    <div style="display: flex; gap: 40px; align-items: center; flex-wrap: wrap;">
+        <div style="background: white; padding: 20px; border-radius: 20px;">
+            {% if publisher.logo %}
+                <img src="{{ publisher.logo.url }}" style="width: 200px; height: 200px; object-fit: contain;">
+            {% endif %}
+        </div>
+        <div>
+            <h1 style="font-size: 3rem; margin: 0;">{{ publisher.name }}</h1>
+            <p style="font-size: 1.2rem; color: var(--muted); margin-top: 10px;">📍 {{ publisher.address }}</p>
+            <p style="font-size: 1.2rem; color: var(--accent);">📞 {{ publisher.phone }}</p>
+            
+            <div style="margin-top: 30px; display: flex; gap: 15px;">
+                <a href="{% url 'publisher_update' publisher.pk %}" class="btn btn-primary">Update</a>
+                <a href="{% url 'publisher_delete' publisher.pk %}" class="btn btn-danger">Delete</a>
+                <a href="{% url 'publisher_list' %}" class="btn btn-outline">Back to list</a>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

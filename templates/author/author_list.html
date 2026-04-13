@@ -1,0 +1,29 @@
+{% extends 'base.html' %}
+
+{% block content %}
+<div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 40px;">
+    <h1 style="font-weight: 900; font-size: 2.5rem;">✍️ Муаллифон</h1>
+    <a href="{% url 'author_create' %}" class="btn btn-primary">+ Иловаи муаллиф</a>
+</div>
+
+<div style="display: grid; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); gap: 25px;">
+    {% for author in authors %}
+    <div class="card" style="text-align: center; padding: 30px;">
+        {% if author.photo %}
+            <img src="{{ author.photo.url }}" style="width: 120px; height: 120px; border-radius: 50%; object-fit: cover; border: 3px solid var(--accent); margin-bottom: 15px;">
+        {% else %}
+            <div style="width: 120px; height: 120px; border-radius: 50%; background: #334155; margin: 0 auto 15px; display: flex; align-items: center; justify-content: center;">👤</div>
+        {% endif %}
+        
+        <h3 style="margin: 10px 0;">{{ author.full_name }}</h3>
+        <p style="color: var(--muted); font-size: 0.9rem;">{{ author.email }}</p>
+        
+        <div style="margin-top: 20px;">
+            <a href="{% url 'author_detail' author.pk %}" class="btn btn-outline" style="width: 100%; box-sizing: border-box;">Дидани профил</a>
+        </div>
+    </div>
+    {% empty %}
+    <p style="color: var(--muted);">Муаллифон ҳанӯз илова нашудаанд.</p>
+    {% endfor %}
+</div>
+{% endblock %}

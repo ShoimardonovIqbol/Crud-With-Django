@@ -1,0 +1,10 @@
+{% extends 'base.html' %}
+{% block content %}
+<div class="card" style="text-align: center; padding: 60px;">
+    <h1 style="font-size: 3rem;">Хуш омадед ба <span style="color: var(--accent);">BookHouse</span></h1>
+    <p style="color: var(--muted); font-size: 1.2rem;">Системаи идоракунии китобхонаи онлайн (Django MVT Exam)</p>
+    <div style="margin-top: 30px;">
+        <a href="{% url 'book_list' %}" class="btn btn-primary">Оғози кор</a>
+    </div>
+</div>
+{% endblock %}

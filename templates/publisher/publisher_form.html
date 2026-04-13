@@ -1,0 +1,14 @@
+{% extends 'base.html' %}
+{% block content %}
+<div class="card" style="max-width: 600px; margin: 0 auto;">
+    <h2 style="font-weight: 800;">{% if form.instance.pk %}Таҳрири{% else %}Иловаи{% endif %} Нашриёт</h2>
+    <form method="POST" enctype="multipart/form-data">
+        {% csrf_token %}
+        {{ form.as_p }}
+        <div style="margin-top: 25px;">
+            <button type="submit" class="btn btn-primary">Захира кардан</button>
+            <a href="{% url 'publisher_list' %}" class="btn btn-outline">Ба қафо</a>
+        </div>
+    </form>
+</div>
+{% endblock %}

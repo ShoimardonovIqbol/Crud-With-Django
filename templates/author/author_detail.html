@@ -1,0 +1,28 @@
+{% extends 'base.html' %}
+
+{% block content %}
+<div class="card">
+    <div style="display: flex; gap: 40px; align-items: start; flex-wrap: wrap;">
+        <div style="flex: 1; min-width: 300px;">
+            {% if author.photo %}
+                <img src="{{ author.photo.url }}" style="width: 100%; border-radius: 16px; box-shadow: 0 10px 30px rgba(0,0,0,0.5);">
+            {% endif %}
+        </div>
+        <div style="flex: 2; min-width: 300px;">
+            <h1 style="font-size: 3rem; margin-bottom: 5px;">{{ author.full_name }}</h1>
+            <p style="color: var(--accent); font-size: 1.2rem; margin-bottom: 20px;">{{ author.email }}</p>
+            
+            <div style="background: rgba(255,255,255,0.05); padding: 20px; border-radius: 12px; border: 1px solid #334155;">
+                <h4 style="margin-top: 0; color: var(--muted);">Дар бораи муаллиф:</h4>
+                <p style="line-height: 1.8;">{{ author.bio }}</p>
+            </div>
+
+            <div style="margin-top: 30px; display: flex; gap: 15px;">
+                <a href="{% url 'author_update' author.pk %}" class="btn btn-primary">Update</a>
+                <a href="{% url 'author_delete' author.pk %}" class="btn btn-danger">Delete</a>
+                <a href="{% url 'author_list' %}" class="btn btn-outline">Back to list</a>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

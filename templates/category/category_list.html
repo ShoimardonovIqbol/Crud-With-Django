@@ -1,0 +1,23 @@
+{% extends 'base.html' %}
+
+{% block content %}
+<div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 30px;">
+    <h1 style="font-weight: 800;">📁 Категорияҳо</h1>
+    <a href="{% url 'category_create' %}" class="btn btn-primary">+ Нав</a>
+</div>
+
+<div style="display: grid; grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); gap: 20px;">
+    {% for cat in categories %}
+    <div class="card" style="transition: 0.3s;">
+        <h3 style="color: var(--accent); margin-top: 0;">{{ cat.name }}</h3>
+        <p style="color: var(--muted); font-size: 0.9rem;">{{ cat.description|truncatewords:15 }}</p>
+        <div style="margin-top: 20px; display: flex; gap: 10px;">
+            <a href="{% url 'category_detail' cat.pk %}" class="btn btn-outline" style="font-size: 0.8rem;">Дидан</a>
+            <a href="{% url 'category_update' cat.pk %}" class="btn btn-outline" style="font-size: 0.8rem; border-color: #f59e0b;">Таҳрир</a>
+        </div>
+    </div>
+    {% empty %}
+    <p style="color: var(--muted);">Ҳанӯз категорияе илова нашудааст.</p>
+    {% endfor %}
+</div>
+{% endblock %}

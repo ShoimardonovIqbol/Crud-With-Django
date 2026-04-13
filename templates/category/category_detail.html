@@ -1,0 +1,13 @@
+{% extends 'base.html' %}
+{% block content %}
+<div class="card">
+    <h1 style="font-weight: 800; color: var(--accent);">{{ category.name }}</h1>
+    <p style="font-size: 1.2rem; line-height: 1.6;">{{ category.description }}</p>
+    <hr style="border-color: #334155; margin: 30px 0;">
+    <div style="display: flex; gap: 15px;">
+        <a href="{% url 'category_update' category.pk %}" class="btn btn-primary">Update</a>
+        <a href="{% url 'category_delete' category.pk %}" class="btn btn-danger">Delete</a>
+        <a href="{% url 'category_list' %}" class="btn btn-outline">Back to list</a>
+    </div>
+</div>
+{% endblock %}

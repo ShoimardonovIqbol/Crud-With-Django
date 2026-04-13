@@ -1,0 +1,22 @@
+{% extends 'base.html' %}
+{% block content %}
+<div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 40px;">
+    <h1 style="font-weight: 900;">🏢 Нашриётҳо</h1>
+    <a href="{% url 'publisher_create' %}" class="btn btn-primary">+ Нав</a>
+</div>
+
+<div style="display: grid; grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); gap: 20px;">
+    {% for pub in publishers %}
+    <div class="card" style="display: flex; align-items: center; gap: 20px;">
+        {% if pub.logo %}
+            <img src="{{ pub.logo.url }}" style="width: 70px; height: 70px; object-fit: contain; background: white; padding: 5px; border-radius: 10px;">
+        {% endif %}
+        <div>
+            <h3 style="margin: 0;">{{ pub.name }}</h3>
+            <p style="color: var(--muted); font-size: 0.8rem; margin: 5px 0;">{{ pub.phone }}</p>
+            <a href="{% url 'publisher_detail' pub.pk %}" style="color: var(--accent); text-decoration: none; font-size: 0.9rem; font-weight: 700;">Тафсилот →</a>
+        </div>
+    </div>
+    {% endfor %}
+</div>
+{% endblock %}

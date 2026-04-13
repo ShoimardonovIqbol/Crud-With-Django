@@ -1,0 +1,32 @@
+{% extends 'base.html' %}
+
+{% block content %}
+<div class="card">
+    <div style="display: flex; gap: 30px; align-items: start;">
+        <div style="flex: 1;">
+            {% if book.cover %}
+                <img src="{{ book.cover.url }}" alt="{{ book.title }}" style="width: 100%; border-radius: 12px; box-shadow: 0 10px 30px rgba(0,0,0,0.5);">
+            {% else %}
+                <div style="width: 100%; height: 400px; background: #334155; display: flex; align-items: center; justify-content: center; border-radius: 12px;">Расм нест</div>
+            {% endif %}
+        </div>
+
+        <div style="flex: 2;">
+            <h1 style="font-size: 2.5rem; margin-top: 0;">{{ book.title }}</h1>
+            <p style="font-size: 1.2rem; color: var(--accent);"><strong>Нарх:</strong> ${{ book.price }}</p>
+            <hr style="border-color: #334155;">
+            <p><strong>Категория:</strong> {{ book.category.name }}</p>
+            <p><strong>Муаллиф:</strong> {{ book.author.full_name }}</p>
+            <p><strong>Нашриёт:</strong> {{ book.publisher.name }}</p>
+            <p><strong>Саҳифаҳо:</strong> {{ book.pages }}</p>
+            <p style="margin-top: 20px;"><strong>Тавсиф:</strong><br> {{ book.description }}</p>
+
+            <div style="margin-top: 40px; display: flex; gap: 15px;">
+                <a href="{% url 'book_update' book.pk %}" class="btn btn-primary">Update</a>
+                <a href="{% url 'book_delete' book.pk %}" class="btn btn-danger">Delete</a>
+                <a href="{% url 'book_list' %}" class="btn btn-outline">Back to list</a>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}
