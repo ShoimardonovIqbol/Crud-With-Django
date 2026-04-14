@@ -2,11 +2,9 @@ from django.shortcuts import render, redirect, get_object_or_404
 from .models import Category, Author, Publisher, Book
 from .forms import CategoryForm, AuthorForm, PublisherForm, BookForm
 
-# --- HOME PAGE ---
 def home(request):
     return render(request, 'home.html')
 
-# --- CATEGORY CRUD ---
 def category_list(request):
     categories = Category.objects.all()
     return render(request, 'category/category_list.html', {'categories': categories})
@@ -43,7 +41,6 @@ def category_delete(request, pk):
         return redirect('category_list')
     return render(request, 'category/category_confirm_delete.html', {'category': category})
 
-# --- AUTHOR CRUD ---
 def author_list(request):
     authors = Author.objects.all()
     return render(request, 'author/author_list.html', {'authors': authors})
@@ -78,11 +75,9 @@ def author_delete(request, pk):
     if request.method == "POST":
         author.delete()
         return redirect('author_list')
-    # Роҳи файлро бо иловаи 'author/' навис:
     return render(request, 'author/author_confirm_delete.html', {'author': author})
 
 
-# --- PUBLISHER CRUD ---
 def publisher_list(request):
     publishers = Publisher.objects.all()
     return render(request, 'publisher/publisher_list.html', {'publishers': publishers})
@@ -119,10 +114,20 @@ def publisher_delete(request, pk):
         return redirect('publisher_list')
     return render(request, 'publisher/publisher_confirm_delete.html', {'publisher': publisher})
 
-# --- BOOK CRUD ---
 def book_list(request):
     books = Book.objects.all()
+    q = request.GET.get('q')           
+    min_p = request.GET.get('min_p')   
+    max_p = request.GET.get('max_p')   
+
+    if q:
+        books = books.filter(title__icontains=q)
+    if min_p:
+        books = books.filter(price__gt=min_p) 
+    if max_p:
+        books = books.filter(price__lt=max_p)
     return render(request, 'book/book_list.html', {'books': books})
+
 
 def book_detail(request, pk):
     book = get_object_or_404(Book, pk=pk)
